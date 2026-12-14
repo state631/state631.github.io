@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State 631 이민 신청</title>
+<meta name="claude:search" content="A multilingual immigration recruitment website for a game server, State 631, run by the LUXE alliance. Visitors read how the move works, fill in an application with their in-game details and screenshots, and later look up whether they were approved. Dark plum and champagne poster look with a ruined-city skyline, like a game guild recruitment page.">
+<meta name="description" content="Dark War: Survival State 631 · LUXE 이민 신청">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120b16;--panel:#1e1424;--line:#3a2a40;--ink:#f5efe6;--mute:#b9aabb;--gold:#ecd6a6;--red:#ff3d5a;--ok:#7be3a4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","PingFang TC","Microsoft JhengHei","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Oswald,"Noto Sans KR",sans-serif;line-height:1.05;margin:0}
+a{color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1.5px solid var(--gold);background:transparent;color:var(--gold)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:wait}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(18,11,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 22px Oswald,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--red)}
+nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px}
+nav a[aria-current=page]{color:var(--ink);background:var(--panel)}
+#lang{min-height:40px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0 8px;font:15px inherit;font-family:inherit}
+@media(max-width:640px){header .wrap{gap:4px 12px;padding-block:8px}#lang{margin-inline-start:auto}nav{order:3;width:100%;margin:0}nav a{flex:1;text-align:center;white-space:nowrap;padding:10px 4px}}
+#demo{background:var(--gold);color:#1b1008;text-align:center;font-size:14px;padding:6px 12px}
+</style>
+<div id="demo" hidden></div>
+<header><div class="wrap">
+  <a class="logo" href="#home">STATE <b>631</b> · LUXE</a>
+  <nav>
+    <a href="#home" data-r="home" data-t="nav_home">홈</a>
+    <a href="#apply" data-r="apply" data-t="nav_apply">이민 신청</a>
+    <a href="#status" data-r="status" data-t="nav_status">결과 조회</a>
+  </nav>
+  <select id="lang" aria-label="Language">
+    <option value="ko">한국어</option><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="ja">日本語</option>
+  </select>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#2a1230 0%,#120b16 78%)}
+.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:62%;display:block}
+.hero .wrap{position:relative;padding:72px 20px 220px;min-height:min(86vh,720px);display:flex;flex-direction:column;justify-content:center}
+.kick{color:var(--gold);font-size:15px;margin-bottom:14px}
+.hero h1{font-size:clamp(64px,15vw,168px);letter-spacing:.01em}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:clamp(17px,2.2vw,21px);max-width:34em;color:var(--ink);margin:18px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+<main>
+<section id="v-home">
+  <div class="hero">
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="930" cy="150" r="120" fill="#ff3d5a" opacity=".18"/>
+      <circle cx="930" cy="150" r="70" fill="#ecd6a6" opacity=".22"/>
+      <path fill="#2c1a33" d="M0 260h60v-70h40v40h50v-110h30v-30h20v30h30v140h50v-60h70v-40h20v40h40v100h60v-150h20l10-30 10 30h20v150h50v-80h80v-50h30v50h40v110h40v-130h60v130h50v-70h40v-30h30v100h60v-160h30v-40h10v40h30v160h70v-60h60V400H0z"/>
+      <path fill="#1d1123" d="M0 320h90v-50h60v-60h40v110h70v-40h50v-80h30l20-25 20 25v120h60v-50h90v-90h20v-30h20v30h20v140h60v-60h50v-40h40v100h70v-120h50v120h50v-50h60v-80h40v130h80v-60h80V400H0z"/>
+      <path fill="#120b16" d="M0 400v-40h1200v40z"/>
+      <g fill="#ecd6a6" opacity=".55"><rect x="212" y="200" width="6" height="8"/><rect x="230" y="230" width="6" height="8"/><rect x="566" y="190" width="6" height="8"/><rect x="580" y="215" width="6" height="8"/><rect x="988" y="180" width="6" height="8"/><rect x="1002" y="220" width="6" height="8"/><rect x="470" y="260" width="6" height="8"/></g>
+    </svg>
+    <div class="wrap">
+      <div class="kick disp" id="gameName">Dark War: Survival</div>
+      <h1>STATE <span>631</span></h1>
+      <p data-t="hero_sub">LUXE 연맹과 함께 631 서버로 이주할 플레이어를 모집합니다.</p>
+      <div class="cta">
+        <a class="btn main" href="#apply" data-t="cta_apply">이민 신청하기</a>
+        <a class="btn" href="#status" data-t="cta_status">신청 결과 조회</a>
+      </div>
+    </div>
+  </div>
+
+<style>
+.band{padding:72px 0}
+.band h2{font-size:clamp(32px,5vw,48px);margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.steps div{background:var(--panel);padding:28px 24px}
+.steps .n{font:700 44px Oswald,sans-serif;color:var(--red);display:block;margin-bottom:10px}
+.steps h3{font-size:22px;margin-bottom:8px}
+.steps p{margin:0;color:var(--mute)}
+.band.gold{background:var(--gold);color:#1b1008;text-align:center}
+.band.gold p{max-width:36em;margin:0 auto 24px}
+.band.gold .btn.main{min-width:220px}
+</style>
+  <div class="band"><div class="wrap">
+    <h2 data-t="how_title">이민 절차</h2>
+    <div class="steps" id="steps"></div>
+  </div></div>
+  <div class="band gold"><div class="wrap">
+    <h2 data-t="join_title">631에서 만나요</h2>
+    <p data-t="join_body">신청 후 받은 신청번호를 꼭 저장해 두세요. 결과 조회에 필요합니다.</p>
+    <a class="btn main" href="#apply" data-t="cta_apply">이민 신청하기</a>
+  </div></div>
+</section>
+
+<style>
+.page{padding:56px 0 88px}
+.page h2{font-size:clamp(34px,6vw,52px);margin-bottom:10px}
+.lead{color:var(--mute);margin:0 0 32px;max-width:40em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,36px);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-weight:600;font-size:15px}
+label i{color:var(--red);font-style:normal;margin-inline-start:2px}
+input,textarea,select.in{width:100%;min-height:48px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:16px inherit;font-family:inherit}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:13px;color:var(--mute)}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:18px;text-align:center;cursor:pointer;color:var(--mute)}
+.drop:hover,.drop.on{border-color:var(--gold);color:var(--ink)}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.thumbs figure{margin:0;position:relative;width:96px;height:96px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;inset-inline-end:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer;font-size:16px;line-height:1}
+.err{color:var(--red);font-size:14px;min-height:1.2em;margin:12px 0 0}
+.actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.done{text-align:center}
+.done .no{font:700 clamp(34px,8vw,56px) Oswald,sans-serif;color:var(--gold);letter-spacing:.06em;margin:14px 0;word-break:break-all}
+</style>
+<section id="v-apply" class="page" hidden><div class="wrap">
+  <h2 data-t="apply_title">이민 신청서</h2>
+  <p class="lead" data-t="apply_lead">게임 내 정보를 정확히 입력해 주세요. 운영진이 확인 후 결과를 안내합니다.</p>
+  <form class="card" id="form" novalidate>
+    <div class="grid">
+      <div class="f"><label for="nick"><span data-t="f_nick">닉네임</span><i>*</i></label><input id="nick" maxlength="40" required autocomplete="off"></div>
+      <div class="f"><label for="gid"><span data-t="f_gid">게임 ID</span><i>*</i></label><input id="gid" maxlength="30" required inputmode="numeric" autocomplete="off"><span class="hint" data-t="f_gid_h">프로필 화면의 숫자 ID</span></div>
+      <div class="f"><label for="srv"><span data-t="f_srv">현재 서버(State)</span><i>*</i></label><input id="srv" maxlength="10" required inputmode="numeric" placeholder="ex) 712"></div>
+      <div class="f"><label for="ally" data-t="f_ally">현재 연맹</label><input id="ally" maxlength="40"></div>
+      <div class="f"><label for="pow"><span data-t="f_pow">총 전투력 (M)</span><i>*</i></label><input id="pow" maxlength="12" required inputmode="decimal" placeholder="ex) 85.4"></div>
+      <div class="f"><label for="hq"><span data-t="f_hq">본부 레벨</span><i>*</i></label><input id="hq" maxlength="4" required inputmode="numeric" placeholder="ex) 28"></div>
+      <div class="f full">
+        <label><span data-t="f_shot">스크린샷</span><i>*</i></label>
+        <div class="drop" id="drop" tabindex="0" role="button"><span data-t="f_shot_btn">탭하여 이미지 선택 (최대 3장)</span></div>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+        <span class="hint" data-t="f_shot_h">프로필 화면, 전투력 상세 화면을 올려주세요.</span>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="f full"><label for="note" data-t="f_note">하고 싶은 말 (선택)</label><textarea id="note" maxlength="500"></textarea></div>
+    </div>
+    <p class="err" id="ferr" role="alert"></p>
+    <div class="actions"><button class="btn main" id="send" type="submit" data-t="submit">신청서 제출</button></div>
+  </form>
+  <div class="card done" id="done" hidden>
+    <h3 style="font-size:28px" data-t="ok_title">신청이 접수되었습니다</h3>
+    <div class="no" id="appno"></div>
+    <p data-t="ok_body">이 신청번호와 게임 ID로 결과를 조회할 수 있습니다. 캡처해서 보관해 주세요.</p>
+    <div class="actions" style="justify-content:center">
+      <button class="btn" type="button" id="copy" data-t="copy">번호 복사</button>
+      <a class="btn main" href="#status" data-t="cta_status">신청 결과 조회</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.res{margin-top:24px;border-radius:10px;padding:22px;border:1px solid var(--line);background:var(--bg)}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;font:700 18px Oswald,"Noto Sans KR",sans-serif}
+.st-pending{background:#3b3046;color:var(--gold)}
+.st-approved{background:#174a30;color:var(--ok)}
+.st-rejected{background:#4d1622;color:#ffb3bf}
+.st-hold{background:#4a3a12;color:#ffd77a}
+.res dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 0}
+.res dt{color:var(--mute)}
+.res dd{margin:0}
+.msg{margin-top:14px;padding:14px;border-radius:8px;background:var(--panel);white-space:pre-wrap}
+</style>
+<section id="v-status" class="page" hidden><div class="wrap">
+  <h2 data-t="status_title">신청 결과 조회</h2>
+  <p class="lead" data-t="status_lead">신청 시 받은 신청번호와 게임 ID를 입력하세요.</p>
+  <form class="card" id="sform" novalidate>
+    <div class="grid">
+      <div class="f"><label for="sno" data-t="s_no">신청번호</label><input id="sno" maxlength="20" autocomplete="off" placeholder="L631-XXXXXX"></div>
+      <div class="f"><label for="sgid" data-t="f_gid">게임 ID</label><input id="sgid" maxlength="30" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <p class="err" id="serr" role="alert"></p>
+    <div class="actions"><button class="btn main" id="check" type="submit" data-t="s_check">조회하기</button></div>
+    <div class="res" id="res" hidden></div>
+  </form>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+</style>
+<footer><div class="wrap">
+  <span>State 631 · LUXE · <span id="gname2">Dark War: Survival</span></span>
+  <span data-t="foot">팬이 운영하는 비공식 사이트입니다.</span>
+</div></footer>
+
+<script>
+{
+/* ===== 설정: 여기만 바꾸면 됩니다 ===== */
+const CONFIG = {
+  state: '631',
+  alliance: 'LUXE',
+  game: 'Dark War: Survival',
+  // 구글 Apps Script 웹앱 주소 (README 3단계). 비워두면 미리보기 모드로 동작합니다.
+  api: 'https://script.google.com/macros/s/AKfycbxlq0uZuxLFssVabJwN9Ix6U0zatsbkxzBOyuy5_YpX61pKtKoN7pxoZJvcHzwm5OTp/exec'
+};
+/* ===================================== */
+
+const T = {
+ko:{nav_home:'홈',nav_apply:'이민 신청',nav_status:'결과 조회',
+hero_sub:'LUXE 연맹과 함께 631 서버로 이주할 플레이어를 모집합니다.',cta_apply:'이민 신청하기',cta_status:'신청 결과 조회',
+how_title:'이민 절차',steps:[['신청서 작성','게임 정보와 스크린샷을 제출하고 신청번호를 받습니다.'],['운영진 검토','LUXE 운영진이 전투력과 정보를 확인합니다.'],['결과 확인','신청번호로 결과를 조회하고, 승인 시 이주 안내를 따릅니다.']],
+join_title:'631에서 만나요',join_body:'신청 후 받은 신청번호를 꼭 저장해 두세요. 결과 조회에 필요합니다.',
+apply_title:'이민 신청서',apply_lead:'게임 내 정보를 정확히 입력해 주세요. 운영진이 확인 후 결과를 안내합니다.',
+f_nick:'닉네임',f_gid:'게임 ID',f_gid_h:'프로필 화면의 숫자 ID',f_srv:'현재 서버(State)',f_ally:'현재 연맹',f_pow:'총 전투력 (M)',f_hq:'본부 레벨',
+f_shot:'스크린샷',f_shot_btn:'탭하여 이미지 선택 (최대 3장)',f_shot_h:'프로필 화면, 전투력 상세 화면을 올려주세요.',f_note:'하고 싶은 말 (선택)',
+submit:'신청서 제출',sending:'제출 중…',e_req:'필수 항목을 모두 입력해 주세요.',e_shot:'스크린샷을 1장 이상 올려주세요.',e_num:'전투력·본부 레벨은 숫자로 입력해 주세요.',e_dup:'이 게임 ID로 검토 중인 신청이 이미 있습니다.',e_net:'전송에 실패했습니다. 잠시 후 다시 시도해 주세요.',
+ok_title:'신청이 접수되었습니다',ok_body:'이 신청번호와 게임 ID로 결과를 조회할 수 있습니다. 캡처해서 보관해 주세요.',copy:'번호 복사',copied:'복사됨',
+status_title:'신청 결과 조회',status_lead:'신청 시 받은 신청번호와 게임 ID를 입력하세요.',s_no:'신청번호',s_check:'조회하기',s_checking:'조회 중…',s_nf:'일치하는 신청을 찾지 못했습니다. 번호와 ID를 확인해 주세요.',
+s_date:'접수일',s_nick:'닉네임',s_msg:'운영진 안내',st:{pending:'검토 중',approved:'승인',rejected:'거절',hold:'보류'},
+demo:'미리보기 모드 — 입력한 내용은 저장되지 않습니다.',foot:'팬이 운영하는 비공식 사이트입니다.'},
+en:{nav_home:'Home',nav_apply:'Apply',nav_status:'Check status',
+hero_sub:'LUXE is recruiting players to migrate to State 631.',cta_apply:'Apply to migrate',cta_status:'Check my application',
+how_title:'How it works',steps:[['Submit the form','Send your game info and screenshots and get an application number.'],['Officer review','LUXE officers check your power and details.'],['See the result','Look up your result with your number and follow the transfer guide if approved.']],
+join_title:'See you in 631',join_body:'Save the application number you receive. You need it to check your result.',
+apply_title:'Migration application',apply_lead:'Please enter your in-game details accurately. Officers will review and post the result.',
+f_nick:'Nickname',f_gid:'Game ID',f_gid_h:'The numeric ID on your profile',f_srv:'Current State',f_ally:'Current alliance',f_pow:'Total power (M)',f_hq:'HQ level',
+f_shot:'Screenshots',f_shot_btn:'Tap to choose images (up to 3)',f_shot_h:'Upload your profile and power detail screens.',f_note:'Message (optional)',
+submit:'Submit application',sending:'Sending…',e_req:'Please fill in all required fields.',e_shot:'Please add at least one screenshot.',e_num:'Power and HQ level must be numbers.',e_dup:'An application for this Game ID is already under review.',e_net:'Could not send. Please try again shortly.',
+ok_title:'Application received',ok_body:'Use this number with your Game ID to check your result. Take a screenshot to keep it.',copy:'Copy number',copied:'Copied',
+status_title:'Check status',status_lead:'Enter the application number you received and your Game ID.',s_no:'Application no.',s_check:'Check',s_checking:'Checking…',s_nf:'No matching application. Please check the number and ID.',
+s_date:'Submitted',s_nick:'Nickname',s_msg:'Note from officers',st:{pending:'Under review',approved:'Approved',rejected:'Declined',hold:'On hold'},
+demo:'Preview mode — nothing you enter is saved.',foot:'Unofficial fan-run site.'},
+'zh-Hant':{nav_home:'首頁',nav_apply:'移民申請',nav_status:'結果查詢',
+hero_sub:'LUXE 聯盟正在招募移民至 631 州的玩家。',cta_apply:'申請移民',cta_status:'查詢申請結果',
+how_title:'移民流程',steps:[['填寫申請','提交遊戲資料與截圖，取得申請編號。'],['幹部審核','LUXE 幹部確認戰力與資料。'],['查看結果','以申請編號查詢結果，通過後依指示移民。']],
+join_title:'631 見',join_body:'請務必保存申請編號，查詢結果時需要使用。',
+apply_title:'移民申請表',apply_lead:'請正確填寫遊戲內資料，幹部審核後將公布結果。',
+f_nick:'暱稱',f_gid:'遊戲 ID',f_gid_h:'個人資料頁的數字 ID',f_srv:'目前所在州',f_ally:'目前聯盟',f_pow:'總戰力 (M)',f_hq:'總部等級',
+f_shot:'截圖',f_shot_btn:'點擊選擇圖片（最多 3 張）',f_shot_h:'請上傳個人資料與戰力詳情畫面。',f_note:'留言（選填）',
+submit:'提交申請',sending:'提交中…',e_req:'請填寫所有必填欄位。',e_shot:'請至少上傳一張截圖。',e_num:'戰力與總部等級請填數字。',e_dup:'此遊戲 ID 已有審核中的申請。',e_net:'傳送失敗，請稍後再試。',
+ok_title:'申請已受理',ok_body:'請以此編號與遊戲 ID 查詢結果，建議截圖保存。',copy:'複製編號',copied:'已複製',
+status_title:'申請結果查詢',status_lead:'請輸入申請編號與遊戲 ID。',s_no:'申請編號',s_check:'查詢',s_checking:'查詢中…',s_nf:'查無相符的申請，請確認編號與 ID。',
+s_date:'申請日',s_nick:'暱稱',s_msg:'幹部留言',st:{pending:'審核中',approved:'通過',rejected:'未通過',hold:'保留'},
+demo:'預覽模式 — 輸入內容不會儲存。',foot:'非官方玩家自營網站。'},
+'zh-Hans':{nav_home:'首页',nav_apply:'移民申请',nav_status:'结果查询',
+hero_sub:'LUXE 联盟正在招募移民至 631 州的玩家。',cta_apply:'申请移民',cta_status:'查询申请结果',
+how_title:'移民流程',steps:[['填写申请','提交游戏资料与截图，获取申请编号。'],['干部审核','LUXE 干部确认战力与资料。'],['查看结果','用申请编号查询结果，通过后按指引移民。']],
+join_title:'631 见',join_body:'请务必保存申请编号，查询结果时需要使用。',
+apply_title:'移民申请表',apply_lead:'请准确填写游戏内资料，干部审核后将公布结果。',
+f_nick:'昵称',f_gid:'游戏 ID',f_gid_h:'个人资料页的数字 ID',f_srv:'当前所在州',f_ally:'当前联盟',f_pow:'总战力 (M)',f_hq:'总部等级',
+f_shot:'截图',f_shot_btn:'点击选择图片（最多 3 张）',f_shot_h:'请上传个人资料与战力详情页面。',f_note:'留言（选填）',
+submit:'提交申请',sending:'提交中…',e_req:'请填写所有必填项。',e_shot:'请至少上传一张截图。',e_num:'战力与总部等级请填写数字。',e_dup:'该游戏 ID 已有审核中的申请。',e_net:'发送失败，请稍后再试。',
+ok_title:'申请已受理',ok_body:'请用此编号与游戏 ID 查询结果，建议截图保存。',copy:'复制编号',copied:'已复制',
+status_title:'申请结果查询',status_lead:'请输入申请编号与游戏 ID。',s_no:'申请编号',s_check:'查询',s_checking:'查询中…',s_nf:'未找到相符的申请，请确认编号与 ID。',
+s_date:'申请日',s_nick:'昵称',s_msg:'干部留言',st:{pending:'审核中',approved:'通过',rejected:'未通过',hold:'保留'},
+demo:'预览模式 — 输入内容不会保存。',foot:'非官方玩家自营网站。'},
+ja:{nav_home:'ホーム',nav_apply:'移民申請',nav_status:'結果確認',
+hero_sub:'LUXE 同盟が State 631 へ移住するプレイヤーを募集しています。',cta_apply:'移民を申請する',cta_status:'申請結果を確認',
+how_title:'移民の流れ',steps:[['申請フォーム入力','ゲーム情報とスクリーンショットを送信し、申請番号を受け取ります。'],['運営による審査','LUXE 運営が戦力と情報を確認します。'],['結果の確認','申請番号で結果を確認し、承認されたら移住案内に従います。']],
+join_title:'631 で会いましょう',join_body:'受け取った申請番号は必ず保存してください。結果確認に必要です。',
+apply_title:'移民申請フォーム',apply_lead:'ゲーム内の情報を正確に入力してください。運営が確認後、結果をお知らせします。',
+f_nick:'ニックネーム',f_gid:'ゲーム ID',f_gid_h:'プロフィール画面の数字 ID',f_srv:'現在の State',f_ally:'現在の同盟',f_pow:'総戦力 (M)',f_hq:'本部レベル',
+f_shot:'スクリーンショット',f_shot_btn:'タップして画像を選択（最大 3 枚）',f_shot_h:'プロフィール画面と戦力詳細画面をアップロードしてください。',f_note:'メッセージ（任意）',
+submit:'申請を送信',sending:'送信中…',e_req:'必須項目をすべて入力してください。',e_shot:'スクリーンショットを 1 枚以上追加してください。',e_num:'戦力と本部レベルは数字で入力してください。',e_dup:'このゲーム ID の申請はすでに審査中です。',e_net:'送信できませんでした。しばらくしてから再度お試しください。',
+ok_title:'申請を受け付けました',ok_body:'この番号とゲーム ID で結果を確認できます。スクリーンショットで保存してください。',copy:'番号をコピー',copied:'コピーしました',
+status_title:'申請結果の確認',status_lead:'申請番号とゲーム ID を入力してください。',s_no:'申請番号',s_check:'確認する',s_checking:'確認中…',s_nf:'一致する申請が見つかりません。番号と ID をご確認ください。',
+s_date:'受付日',s_nick:'ニックネーム',s_msg:'運営からのメッセージ',st:{pending:'審査中',approved:'承認',rejected:'不承認',hold:'保留'},
+demo:'プレビューモード — 入力内容は保存されません。',foot:'非公式のファン運営サイトです。'}
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+let lang = store.get('s631_lang');
+if (!T[lang]) {
+  const n = (navigator.language || 'ko').toLowerCase();
+  lang = n.startsWith('ko') ? 'ko' : n.startsWith('ja') ? 'ja' : (n.includes('tw') || n.includes('hk') || n.includes('hant')) ? 'zh-Hant' : n.startsWith('zh') ? 'zh-Hans' : n.startsWith('en') ? 'en' : 'ko';
+}
+const t = k => T[lang][k] ?? T.ko[k];
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  $('lang').value = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $('steps').innerHTML = t('steps').map((s, i) => `<div><span class="n">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+  $('demo').textContent = t('demo');
+  document.title = `State ${CONFIG.state} · ${t('nav_apply')}`;
+  if (lastResult) showResult(lastResult);
+}
+$('lang').addEventListener('change', e => { lang = e.target.value; store.set('s631_lang', lang); applyLang(); });
+
+$('gameName').textContent = CONFIG.game;
+$('gname2').textContent = CONFIG.game;
+const DEMO = !CONFIG.api;
+$('demo').hidden = !DEMO;
+
+/* ---- routing ---- */
+function route() {
+  const r = ['home', 'apply', 'status'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  ['home', 'apply', 'status'].forEach(v => { $('v-' + v).hidden = v !== r; });
+  document.querySelectorAll('nav a').forEach(a => { if (a.dataset.r === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
+/* ---- backend ---- */
+const demoDB = new Map();
+async function api(payload) {
+  if (DEMO) {
+    await new Promise(r => setTimeout(r, 700));
+    if (payload.action === 'apply') {
+      const no = `L${CONFIG.state}-` + Math.random().toString(36).slice(2, 8).toUpperCase();
+      demoDB.set(no, {gid: payload.gid, nick: payload.nick, date: new Date().toLocaleDateString(), status: 'pending', msg: ''});
+      return {ok: true, appno: no};
+    }
+    const row = demoDB.get(payload.appno);
+    return row && row.gid === payload.gid ? {ok: true, ...row} : {ok: false, error: 'notfound'};
+  }
+  let res;
+  if (payload.action === 'apply') {
+    res = await fetch(CONFIG.api, {method: 'POST', body: JSON.stringify(payload)});
+  } else {
+    const q = new URLSearchParams({action: 'status', appno: payload.appno, gid: payload.gid});
+    res = await fetch(CONFIG.api + '?' + q);
+  }
+  return res.json();
+}
+
+/* ---- screenshots ---- */
+let shots = [];
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 1400, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(); };
+    img.src = url;
+  });
+}
+async function addFiles(list) {
+  for (const f of [...list]) {
+    if (shots.length >= 3) break;
+    if (!f.type.startsWith('image/')) continue;
+    try { shots.push(await shrink(f)); } catch (e) {}
+  }
+  drawThumbs();
+}
+function drawThumbs() {
+  $('thumbs').innerHTML = shots.map((s, i) => `<figure><img src="${s}" alt=""><button type="button" data-i="${i}" aria-label="remove">×</button></figure>`).join('');
+}
+$('thumbs').addEventListener('click', e => { const i = e.target.dataset.i; if (i != null) { shots.splice(+i, 1); drawThumbs(); } });
+$('drop').addEventListener('click', () => $('file').click());
+$('drop').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+$('file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+['dragover', 'dragenter'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('on'); }));
+['dragleave', 'drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('on'); }));
+$('drop').addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+/* ---- apply ---- */
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const err = $('ferr'); err.textContent = '';
+  if (!v('nick') || !v('gid') || !v('srv') || !v('pow') || !v('hq')) { err.textContent = t('e_req'); return; }
+  if (isNaN(parseFloat(v('pow'))) || !/^\d+$/.test(v('hq'))) { err.textContent = t('e_num'); return; }
+  if (!shots.length) { err.textContent = t('e_shot'); return; }
+  const btn = $('send'); btn.disabled = true; btn.textContent = t('sending');
+  try {
+    const r = await api({action: 'apply', nick: v('nick'), gid: v('gid'), server: v('srv'), alliance: v('ally'), power: v('pow'), hq: v('hq'), note: v('note'), lang, shots: shots.map(s => s.split(',')[1])});
+    if (!r.ok) { err.textContent = r.error === 'dup' ? t('e_dup') : t('e_net'); return; }
+    store.set('s631_no', r.appno); store.set('s631_gid', v('gid'));
+    $('appno').textContent = r.appno;
+    $('form').hidden = true; $('done').hidden = false;
+    $('sno').value = r.appno; $('sgid').value = v('gid');
+  } catch (x) { err.textContent = t('e_net'); }
+  finally { btn.disabled = false; btn.textContent = t('submit'); }
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('appno').textContent); $('copy').textContent = t('copied'); setTimeout(() => { $('copy').textContent = t('copy'); }, 1500); } catch (e) {}
+});
+
+/* ---- status ---- */
+let lastResult = null;
+function showResult(r) {
+  const box = $('res'); box.hidden = false;
+  const st = ['pending', 'approved', 'rejected', 'hold'].includes(r.status) ? r.status : 'pending';
+  box.innerHTML = `<span class="badge st-${st}">${esc(t('st')[st])}</span>
+    <dl><dt>${esc(t('s_nick'))}</dt><dd>${esc(r.nick)}</dd><dt>${esc(t('s_date'))}</dt><dd>${esc(r.date)}</dd></dl>
+    ${r.msg ? `<div class="msg"><strong>${esc(t('s_msg'))}</strong><br>${esc(r.msg)}</div>` : ''}`;
+}
+$('sno').value = store.get('s631_no') || '';
+$('sgid').value = store.get('s631_gid') || '';
+$('sform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const no = $('sno').value.trim().toUpperCase(), gid = $('sgid').value.trim();
+  const err = $('serr'); err.textContent = ''; $('res').hidden = true; lastResult = null;
+  if (!no || !gid) { err.textContent = t('e_req'); return; }
+  const btn = $('check'); btn.disabled = true; btn.textContent = t('s_checking');
+  try {
+    const r = await api({action: 'status', appno: no, gid});
+    if (!r.ok) { err.textContent = r.error === 'notfound' ? t('s_nf') : t('e_net'); return; }
+    lastResult = r; showResult(r);
+  } catch (x) { err.textContent = t('e_net'); }
+  finally { btn.disabled = false; btn.textContent = t('s_check'); }
+});
+
+applyLang();
+route();
+}
+</script>
+</body>
+</html>
