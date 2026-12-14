@@ -4,22 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>State 631 이민 신청</title>
-<meta name="claude:search" content="A multilingual immigration recruitment website for a game server, State 631, run by the LUXE alliance. Visitors read how the move works, fill in an application with their in-game details and screenshots, and later look up whether they were approved. Dark plum and champagne poster look with a ruined-city skyline, like a game guild recruitment page.">
+<meta name="claude:search" content="A multilingual migration recruitment website for a game server, State 631, run by the LUXE alliance. Visitors read how the move works, apply with their in-game details and screenshots, and later look up whether they were approved. Cinematic post-apocalyptic look: a burning industrial city at dusk, giant stencil numerals and ember-orange accents, like a game clan recruitment page.">
 <meta name="description" content="Dark War: Survival State 631 · LUXE 이민 신청">
+<meta property="og:title" content="STATE 631 · LUXE">
+<meta property="og:image" content="hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Big+Shoulders+Stencil+Display:wght@900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#120b16;--panel:#1e1424;--line:#3a2a40;--ink:#f5efe6;--mute:#b9aabb;--gold:#ecd6a6;--red:#ff3d5a;--ok:#7be3a4}
+:root{color-scheme:dark;--bg:#0c0a0a;--panel:#171312;--line:#2e2623;--ink:#f3ece4;--mute:#ab9f98;--gold:#ecd6a6;--red:#ff6a1a;--ok:#7be3a4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","PingFang TC","Microsoft JhengHei","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.disp{font-family:Oswald,"Noto Sans KR",sans-serif;line-height:1.05;margin:0}
+h1,h2,h3,.disp{font-family:Anton,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
 a{color:var(--gold)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1.5px solid var(--gold);background:transparent;color:var(--gold)}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1.5px solid rgba(243,236,228,.7);background:rgba(12,10,10,.35);color:var(--ink);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--red);border-color:var(--red);color:#120804;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.drop:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn[disabled]{opacity:.55;cursor:wait}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -28,19 +31,21 @@ a{color:var(--gold)}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:rgba(18,11,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{font:700 22px Oswald,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:.02em}
-.logo b{color:var(--red)}
+header{position:fixed;inset:0 0 auto 0;z-index:5;background:linear-gradient(180deg,rgba(8,6,6,.85),rgba(8,6,6,0));transition:background .25s}
+header.solid{background:rgba(10,8,8,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{font:24px Anton,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:.04em}
+.logo b{color:var(--red);font-weight:400}
 nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
-nav a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px}
-nav a[aria-current=page]{color:var(--ink);background:var(--panel)}
-#lang{min-height:40px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0 8px;font:15px inherit;font-family:inherit}
-@media(max-width:640px){header .wrap{gap:4px 12px;padding-block:8px}#lang{margin-inline-start:auto}nav{order:3;width:100%;margin:0}nav a{flex:1;text-align:center;white-space:nowrap;padding:10px 4px}}
-#demo{background:var(--gold);color:#1b1008;text-align:center;font-size:14px;padding:6px 12px}
+nav a{color:var(--mute);text-decoration:none;padding:10px 12px;font-size:15px;font-weight:500;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+#lang{min-height:40px;background:rgba(12,10,10,.6);color:var(--ink);border:1px solid var(--line);padding:0 8px;font:15px inherit;font-family:inherit}
+@media(max-width:640px){header .wrap{gap:0 12px;padding-block:6px}#lang{margin-inline-start:auto}nav{order:3;width:100%;margin:0}nav a{flex:1;text-align:center;white-space:nowrap;padding:8px 4px}}
+#demo{position:fixed;inset:auto 0 0 0;z-index:6;background:var(--gold);color:#1b1008;text-align:center;font-size:13px;padding:5px 12px}
 </style>
 <div id="demo" hidden></div>
-<header><div class="wrap">
+<header id="hdr"><div class="wrap">
   <a class="logo" href="#home">STATE <b>631</b> · LUXE</a>
   <nav>
     <a href="#home" data-r="home" data-t="nav_home">홈</a>
@@ -53,29 +58,28 @@ nav a[aria-current=page]{color:var(--ink);background:var(--panel)}
 </div></header>
 
 <style>
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#2a1230 0%,#120b16 78%)}
-.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:62%;display:block}
-.hero .wrap{position:relative;padding:72px 20px 220px;min-height:min(86vh,720px);display:flex;flex-direction:column;justify-content:center}
-.kick{color:var(--gold);font-size:15px;margin-bottom:14px}
-.hero h1{font-size:clamp(64px,15vw,168px);letter-spacing:.01em}
-.hero h1 span{color:var(--red)}
-.hero p{font-size:clamp(17px,2.2vw,21px);max-width:34em;color:var(--ink);margin:18px 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:flex-end;background:#140d0a url(hero.jpg) center 70%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,10,.15) 0%,rgba(12,10,10,0) 40%,rgba(12,10,10,.35) 70%,var(--bg) 100%),radial-gradient(ellipse at 15% 70%,rgba(0,0,0,.55),transparent 55%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:clamp(48px,9vh,96px)}
+.kick{color:var(--mute);font:700 15px "Noto Sans KR",sans-serif;letter-spacing:.04em}
+.st{font:clamp(34px,6vw,64px) Anton,sans-serif;color:var(--red);letter-spacing:.32em;margin:6px 0 4px;line-height:1}
+.num{font:900 clamp(150px,30vw,340px)/.82 "Big Shoulders Stencil Display",Anton,sans-serif;color:var(--ink);margin:0;letter-spacing:-.01em;text-shadow:0 10px 60px rgba(0,0,0,.6);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.hero h2{font:900 clamp(28px,4.6vw,48px)/1.15 "Noto Sans KR",sans-serif;margin:22px 0 10px;letter-spacing:-.01em}
+.hero p{font-size:clamp(16px,2vw,19px);max-width:34em;color:#ddd3ca;margin:0 0 30px}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:12px}
+@media(max-width:560px){.cta{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
 <section id="v-home">
   <div class="hero">
-    <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle cx="930" cy="150" r="120" fill="#ff3d5a" opacity=".18"/>
-      <circle cx="930" cy="150" r="70" fill="#ecd6a6" opacity=".22"/>
-      <path fill="#2c1a33" d="M0 260h60v-70h40v40h50v-110h30v-30h20v30h30v140h50v-60h70v-40h20v40h40v100h60v-150h20l10-30 10 30h20v150h50v-80h80v-50h30v50h40v110h40v-130h60v130h50v-70h40v-30h30v100h60v-160h30v-40h10v40h30v160h70v-60h60V400H0z"/>
-      <path fill="#1d1123" d="M0 320h90v-50h60v-60h40v110h70v-40h50v-80h30l20-25 20 25v120h60v-50h90v-90h20v-30h20v30h20v140h60v-60h50v-40h40v100h70v-120h50v120h50v-50h60v-80h40v130h80v-60h80V400H0z"/>
-      <path fill="#120b16" d="M0 400v-40h1200v40z"/>
-      <g fill="#ecd6a6" opacity=".55"><rect x="212" y="200" width="6" height="8"/><rect x="230" y="230" width="6" height="8"/><rect x="566" y="190" width="6" height="8"/><rect x="580" y="215" width="6" height="8"/><rect x="988" y="180" width="6" height="8"/><rect x="1002" y="220" width="6" height="8"/><rect x="470" y="260" width="6" height="8"/></g>
-    </svg>
+    <canvas id="embers" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="kick disp" id="gameName">Dark War: Survival</div>
-      <h1>STATE <span>631</span></h1>
+      <div class="kick" id="gameName">Dark War: Survival</div>
+      <div class="st">STATE</div>
+      <h1 class="num">631</h1>
+      <h2 data-t="hero_h">플레이어 모집 중</h2>
       <p data-t="hero_sub">LUXE 연맹과 함께 631 서버로 이주할 플레이어를 모집합니다.</p>
       <div class="cta">
         <a class="btn main" href="#apply" data-t="cta_apply">이민 신청하기</a>
@@ -85,22 +89,22 @@ nav a[aria-current=page]{color:var(--ink);background:var(--panel)}
   </div>
 
 <style>
-.band{padding:72px 0}
-.band h2{font-size:clamp(32px,5vw,48px);margin-bottom:28px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden}
-.steps div{background:var(--panel);padding:28px 24px}
-.steps .n{font:700 44px Oswald,sans-serif;color:var(--red);display:block;margin-bottom:10px}
-.steps h3{font-size:22px;margin-bottom:8px}
-.steps p{margin:0;color:var(--mute)}
-.band.gold{background:var(--gold);color:#1b1008;text-align:center}
-.band.gold p{max-width:36em;margin:0 auto 24px}
-.band.gold .btn.main{min-width:220px}
+.band{padding:88px 0}
+.band h2{font-size:clamp(36px,5.5vw,56px);margin-bottom:32px;letter-spacing:.01em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.steps div{background:var(--panel);border:1px solid var(--line);border-inline-start:3px solid var(--red);padding:26px 24px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+.steps .n{font:56px/1 Anton,sans-serif;color:var(--red);grid-row:span 2}
+.steps h3{font:700 20px/1.3 "Noto Sans KR",sans-serif}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.band.dark{position:relative;text-align:center;background:linear-gradient(rgba(12,10,10,.78),rgba(12,10,10,.9)),url(hero.jpg) center 85%/cover;border-top:1px solid var(--line)}
+.band.dark p{max-width:36em;margin:0 auto 28px;color:#ddd3ca}
+.band.dark .btn.main{min-width:240px}
 </style>
   <div class="band"><div class="wrap">
     <h2 data-t="how_title">이민 절차</h2>
     <div class="steps" id="steps"></div>
   </div></div>
-  <div class="band gold"><div class="wrap">
+  <div class="band dark"><div class="wrap">
     <h2 data-t="join_title">631에서 만나요</h2>
     <p data-t="join_body">신청 후 받은 신청번호를 꼭 저장해 두세요. 결과 조회에 필요합니다.</p>
     <a class="btn main" href="#apply" data-t="cta_apply">이민 신청하기</a>
@@ -108,10 +112,11 @@ nav a[aria-current=page]{color:var(--ink);background:var(--panel)}
 </section>
 
 <style>
-.page{padding:56px 0 88px}
-.page h2{font-size:clamp(34px,6vw,52px);margin-bottom:10px}
+.page{padding:0 0 96px}
+.pbanner{height:clamp(200px,32vh,300px);background:linear-gradient(180deg,rgba(12,10,10,.35),var(--bg)),url(hero.jpg) center 75%/cover;margin-bottom:-56px}
+.page h2{font-size:clamp(40px,7vw,64px);margin-bottom:10px;letter-spacing:.01em}
 .lead{color:var(--mute);margin:0 0 32px;max-width:40em}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,36px);max-width:760px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);padding:clamp(20px,4vw,36px);max-width:760px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
 .f{display:flex;flex-direction:column;gap:6px}
@@ -130,9 +135,9 @@ textarea{min-height:96px;resize:vertical}
 .err{color:var(--red);font-size:14px;min-height:1.2em;margin:12px 0 0}
 .actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .done{text-align:center}
-.done .no{font:700 clamp(34px,8vw,56px) Oswald,sans-serif;color:var(--gold);letter-spacing:.06em;margin:14px 0;word-break:break-all}
+.done .no{font:clamp(34px,8vw,56px) Anton,sans-serif;color:var(--gold);letter-spacing:.06em;margin:14px 0;word-break:break-all}
 </style>
-<section id="v-apply" class="page" hidden><div class="wrap">
+<section id="v-apply" class="page" hidden><div class="pbanner"></div><div class="wrap">
   <h2 data-t="apply_title">이민 신청서</h2>
   <p class="lead" data-t="apply_lead">게임 내 정보를 정확히 입력해 주세요. 운영진이 확인 후 결과를 안내합니다.</p>
   <form class="card" id="form" novalidate>
@@ -156,7 +161,7 @@ textarea{min-height:96px;resize:vertical}
     <div class="actions"><button class="btn main" id="send" type="submit" data-t="submit">신청서 제출</button></div>
   </form>
   <div class="card done" id="done" hidden>
-    <h3 style="font-size:28px" data-t="ok_title">신청이 접수되었습니다</h3>
+    <h3 style="font:900 28px/1.2 'Noto Sans KR',sans-serif" data-t="ok_title">신청이 접수되었습니다</h3>
     <div class="no" id="appno"></div>
     <p data-t="ok_body">이 신청번호와 게임 ID로 결과를 조회할 수 있습니다. 캡처해서 보관해 주세요.</p>
     <div class="actions" style="justify-content:center">
@@ -168,7 +173,7 @@ textarea{min-height:96px;resize:vertical}
 
 <style>
 .res{margin-top:24px;border-radius:10px;padding:22px;border:1px solid var(--line);background:var(--bg)}
-.badge{display:inline-block;padding:6px 14px;border-radius:999px;font:700 18px Oswald,"Noto Sans KR",sans-serif}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;font:700 18px "Noto Sans KR",sans-serif}
 .st-pending{background:#3b3046;color:var(--gold)}
 .st-approved{background:#174a30;color:var(--ok)}
 .st-rejected{background:#4d1622;color:#ffb3bf}
@@ -178,7 +183,7 @@ textarea{min-height:96px;resize:vertical}
 .res dd{margin:0}
 .msg{margin-top:14px;padding:14px;border-radius:8px;background:var(--panel);white-space:pre-wrap}
 </style>
-<section id="v-status" class="page" hidden><div class="wrap">
+<section id="v-status" class="page" hidden><div class="pbanner"></div><div class="wrap">
   <h2 data-t="status_title">신청 결과 조회</h2>
   <p class="lead" data-t="status_lead">신청 시 받은 신청번호와 게임 ID를 입력하세요.</p>
   <form class="card" id="sform" novalidate>
@@ -215,7 +220,7 @@ const CONFIG = {
 /* ===================================== */
 
 const T = {
-ko:{nav_home:'홈',nav_apply:'이민 신청',nav_status:'결과 조회',
+ko:{hero_h:'플레이어 모집 중',nav_home:'홈',nav_apply:'이민 신청',nav_status:'결과 조회',
 hero_sub:'LUXE 연맹과 함께 631 서버로 이주할 플레이어를 모집합니다.',cta_apply:'이민 신청하기',cta_status:'신청 결과 조회',
 how_title:'이민 절차',steps:[['신청서 작성','게임 정보와 스크린샷을 제출하고 신청번호를 받습니다.'],['운영진 검토','LUXE 운영진이 전투력과 정보를 확인합니다.'],['결과 확인','신청번호로 결과를 조회하고, 승인 시 이주 안내를 따릅니다.']],
 join_title:'631에서 만나요',join_body:'신청 후 받은 신청번호를 꼭 저장해 두세요. 결과 조회에 필요합니다.',
@@ -227,7 +232,7 @@ ok_title:'신청이 접수되었습니다',ok_body:'이 신청번호와 게임 I
 status_title:'신청 결과 조회',status_lead:'신청 시 받은 신청번호와 게임 ID를 입력하세요.',s_no:'신청번호',s_check:'조회하기',s_checking:'조회 중…',s_nf:'일치하는 신청을 찾지 못했습니다. 번호와 ID를 확인해 주세요.',
 s_date:'접수일',s_nick:'닉네임',s_msg:'운영진 안내',st:{pending:'검토 중',approved:'승인',rejected:'거절',hold:'보류'},
 demo:'미리보기 모드 — 입력한 내용은 저장되지 않습니다.',foot:'팬이 운영하는 비공식 사이트입니다.'},
-en:{nav_home:'Home',nav_apply:'Apply',nav_status:'Check status',
+en:{hero_h:'Now recruiting players',nav_home:'Home',nav_apply:'Apply',nav_status:'Check status',
 hero_sub:'LUXE is recruiting players to migrate to State 631.',cta_apply:'Apply to migrate',cta_status:'Check my application',
 how_title:'How it works',steps:[['Submit the form','Send your game info and screenshots and get an application number.'],['Officer review','LUXE officers check your power and details.'],['See the result','Look up your result with your number and follow the transfer guide if approved.']],
 join_title:'See you in 631',join_body:'Save the application number you receive. You need it to check your result.',
@@ -239,7 +244,7 @@ ok_title:'Application received',ok_body:'Use this number with your Game ID to ch
 status_title:'Check status',status_lead:'Enter the application number you received and your Game ID.',s_no:'Application no.',s_check:'Check',s_checking:'Checking…',s_nf:'No matching application. Please check the number and ID.',
 s_date:'Submitted',s_nick:'Nickname',s_msg:'Note from officers',st:{pending:'Under review',approved:'Approved',rejected:'Declined',hold:'On hold'},
 demo:'Preview mode — nothing you enter is saved.',foot:'Unofficial fan-run site.'},
-'zh-Hant':{nav_home:'首頁',nav_apply:'移民申請',nav_status:'結果查詢',
+'zh-Hant':{hero_h:'招募玩家中',nav_home:'首頁',nav_apply:'移民申請',nav_status:'結果查詢',
 hero_sub:'LUXE 聯盟正在招募移民至 631 州的玩家。',cta_apply:'申請移民',cta_status:'查詢申請結果',
 how_title:'移民流程',steps:[['填寫申請','提交遊戲資料與截圖，取得申請編號。'],['幹部審核','LUXE 幹部確認戰力與資料。'],['查看結果','以申請編號查詢結果，通過後依指示移民。']],
 join_title:'631 見',join_body:'請務必保存申請編號，查詢結果時需要使用。',
@@ -251,7 +256,7 @@ ok_title:'申請已受理',ok_body:'請以此編號與遊戲 ID 查詢結果，�
 status_title:'申請結果查詢',status_lead:'請輸入申請編號與遊戲 ID。',s_no:'申請編號',s_check:'查詢',s_checking:'查詢中…',s_nf:'查無相符的申請，請確認編號與 ID。',
 s_date:'申請日',s_nick:'暱稱',s_msg:'幹部留言',st:{pending:'審核中',approved:'通過',rejected:'未通過',hold:'保留'},
 demo:'預覽模式 — 輸入內容不會儲存。',foot:'非官方玩家自營網站。'},
-'zh-Hans':{nav_home:'首页',nav_apply:'移民申请',nav_status:'结果查询',
+'zh-Hans':{hero_h:'招募玩家中',nav_home:'首页',nav_apply:'移民申请',nav_status:'结果查询',
 hero_sub:'LUXE 联盟正在招募移民至 631 州的玩家。',cta_apply:'申请移民',cta_status:'查询申请结果',
 how_title:'移民流程',steps:[['填写申请','提交游戏资料与截图，获取申请编号。'],['干部审核','LUXE 干部确认战力与资料。'],['查看结果','用申请编号查询结果，通过后按指引移民。']],
 join_title:'631 见',join_body:'请务必保存申请编号，查询结果时需要使用。',
@@ -263,7 +268,7 @@ ok_title:'申请已受理',ok_body:'请用此编号与游戏 ID 查询结果，�
 status_title:'申请结果查询',status_lead:'请输入申请编号与游戏 ID。',s_no:'申请编号',s_check:'查询',s_checking:'查询中…',s_nf:'未找到相符的申请，请确认编号与 ID。',
 s_date:'申请日',s_nick:'昵称',s_msg:'干部留言',st:{pending:'审核中',approved:'通过',rejected:'未通过',hold:'保留'},
 demo:'预览模式 — 输入内容不会保存。',foot:'非官方玩家自营网站。'},
-ja:{nav_home:'ホーム',nav_apply:'移民申請',nav_status:'結果確認',
+ja:{hero_h:'プレイヤー募集中',nav_home:'ホーム',nav_apply:'移民申請',nav_status:'結果確認',
 hero_sub:'LUXE 同盟が State 631 へ移住するプレイヤーを募集しています。',cta_apply:'移民を申請する',cta_status:'申請結果を確認',
 how_title:'移民の流れ',steps:[['申請フォーム入力','ゲーム情報とスクリーンショットを送信し、申請番号を受け取ります。'],['運営による審査','LUXE 運営が戦力と情報を確認します。'],['結果の確認','申請番号で結果を確認し、承認されたら移住案内に従います。']],
 join_title:'631 で会いましょう',join_body:'受け取った申請番号は必ず保存してください。結果確認に必要です。',
@@ -421,8 +426,48 @@ $('sform').addEventListener('submit', async e => {
   finally { btn.disabled = false; btn.textContent = t('s_check'); }
 });
 
+/* ---- header + embers ---- */
+const hdr = $('hdr');
+const solid = () => hdr.classList.toggle('solid', scrollY > 40 || $('v-home').hidden);
+addEventListener('scroll', solid, {passive: true});
+addEventListener('hashchange', solid);
+
+const cv = $('embers'), cx = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let parts = [], cw = 0, ch = 0, dpr = 1;
+function size() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  cw = cv.clientWidth; ch = cv.clientHeight;
+  cv.width = cw * dpr; cv.height = ch * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.round(Math.min(90, cw * ch / 14000));
+  parts = Array.from({length: n}, () => spawn(true));
+}
+function spawn(any) {
+  return {x: Math.random() * cw, y: any ? Math.random() * ch : ch + 10, r: Math.random() * 1.8 + .5,
+    vy: Math.random() * .6 + .25, vx: (Math.random() - .3) * .35, a: Math.random() * .6 + .35, p: Math.random() * 6.28};
+}
+function tick() {
+  cx.clearRect(0, 0, cw, ch);
+  for (const q of parts) {
+    q.y -= q.vy; q.x += q.vx + Math.sin(q.p += .03) * .25;
+    if (q.y < -10 || q.x > cw + 10) Object.assign(q, spawn(false));
+    const f = q.a * (0.6 + 0.4 * Math.sin(q.p * 3)) * Math.min(1, q.y / ch * 1.6);
+    cx.fillStyle = `rgba(255,${120 + (q.r * 30 | 0)},40,${f})`;
+    cx.shadowColor = 'rgba(255,110,30,.9)'; cx.shadowBlur = 8;
+    cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 6.28); cx.fill();
+  }
+  if (!$('v-home').hidden) requestAnimationFrame(tick); else running = false;
+}
+let running = false;
+function startEmbers() { if (still || running || $('v-home').hidden) return; running = true; requestAnimationFrame(tick); }
+const ro = new ResizeObserver(size); ro.observe(cv);
+addEventListener('hashchange', startEmbers);
+
 applyLang();
 route();
+solid();
+startEmbers();
 }
 </script>
 </body>
